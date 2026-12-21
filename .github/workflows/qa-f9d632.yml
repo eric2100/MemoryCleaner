@@ -1,0 +1,20 @@
+name: Isolated review f9d632
+on:
+  pull_request:
+    branches: ['codex/qa-f9d632-base']
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'eric2100/MemoryCleaner' && github.head_ref == 'codex/qa-f9d632-review' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Compile isolated Rust tests
+        run: rustc --edition 2024 -D warnings --test qa-f9d632/check.rs -o "$RUNNER_TEMP/check_summary"
+      - name: Test notification text
+        run: '"$RUNNER_TEMP/check_summary" --test-threads=1'
