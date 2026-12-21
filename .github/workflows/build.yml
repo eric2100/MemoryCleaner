@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [Lite]
+    branches: [codex/ci-pr-3-dc101e8]
     tags: ["v*"]
   pull_request:
     branches: [Lite]
