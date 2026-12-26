@@ -1,0 +1,16 @@
+name: Isolated cloud QA 8b44fd2f
+on:
+  pull_request:
+    branches: ['codex/qa-8b44fd2f-base']
+permissions:
+  contents: read
+jobs:
+  allocation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check allocation rounding
+        run: python3 -B qa_8b44fd2f/check.py
